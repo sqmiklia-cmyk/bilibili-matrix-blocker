@@ -1,0 +1,120 @@
+/* 矩阵账号屏蔽器样式 */
+
+/* 被屏蔽的视频卡片 - 直接隐藏 */
+.bmb-blocked {
+  display: none !important;
+}
+
+/* 疑似矩阵账号（轻度特征）- 黄色边框高亮 */
+.bmb-suspect {
+  outline: 3px solid #faad14 !important;
+  outline-offset: -3px;
+  position: relative;
+}
+
+/* 可疑度标签 */
+.bmb-score-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: rgba(250, 173, 20, 0.95);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  z-index: 9999;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+/* 屏蔽按钮 */
+.bmb-block-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: #ff4d4f;
+  color: #fff;
+  border: none;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  transition: background 0.2s;
+}
+.bmb-block-btn:hover {
+  background: #d9363e;
+}
+.bmb-block-btn.confirmed {
+  background: #52c41a;
+}
+
+/* 白名单按钮 */
+.bmb-whitelist-btn {
+  position: absolute;
+  top: 6px;
+  right: 70px;
+  background: #1890ff;
+  color: #fff;
+  border: none;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.bmb-whitelist-btn:hover {
+  background: #096dd9;
+}
+
+/* 检测中状态 */
+.bmb-checking {
+  outline: 3px dashed #faad14 !important;
+  outline-offset: -3px;
+}
+.bmb-checking .bmb-score-badge {
+  background: rgba(250, 173, 20, 0.92);
+}
+
+/* 已确认矩阵账号 - 红色边框 */
+.bmb-confirmed {
+  outline: 3px solid #ff4d4f !important;
+  outline-offset: -3px;
+}
+.bmb-confirmed .bmb-score-badge {
+  background: rgba(255, 77, 79, 0.95);
+}
+
+/* 统计浮窗 */
+.bmb-stats {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  z-index: 99999;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  line-height: 1.8;
+}
+.bmb-stats .bmb-stats-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #ffd666;
+}
+.bmb-stats .bmb-stat-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bmb-stats .bmb-stat-num {
+  color: #ff4d4f;
+  font-weight: 700;
+}

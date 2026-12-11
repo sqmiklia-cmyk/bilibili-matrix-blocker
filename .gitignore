@@ -1,0 +1,13 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.log
+
+# 打包产物
+*.zip
+*.crx
+*.pem
+
+# 编辑器配置
+.vscode/
+.idea/

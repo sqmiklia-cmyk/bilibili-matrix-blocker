@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { width: 340px; font-family: -apple-system, "Microsoft YaHei", sans-serif; font-size: 13px; color: #333; background: #f5f5f5; }
+    .header { background: linear-gradient(135deg, #fb7299, #ff4d4f); color: #fff; padding: 14px 16px; }
+    .header h1 { font-size: 16px; font-weight: 700; }
+    .header .sub { font-size: 11px; opacity: 0.85; margin-top: 2px; }
+    .section { background: #fff; margin: 8px; padding: 12px; border-radius: 8px; }
+    .section-title { font-weight: 700; font-size: 13px; color: #fb7299; margin-bottom: 10px; border-left: 3px solid #fb7299; padding-left: 8px; }
+    .row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; }
+    .row label { cursor: pointer; }
+    .row .desc { font-size: 11px; color: #999; margin-top: 2px; }
+    input[type="checkbox"] { cursor: pointer; width: 16px; height: 16px; }
+    input[type="number"] { width: 60px; padding: 3px 6px; border: 1px solid #ddd; border-radius: 4px; text-align: center; }
+    .btn { padding: 6px 12px; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: opacity 0.2s; }
+    .btn:hover { opacity: 0.8; }
+    .btn-primary { background: #fb7299; color: #fff; }
+    .btn-danger { background: #ff4d4f; color: #fff; }
+    .btn-default { background: #e8e8e8; color: #333; }
+    .btn-group { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stat-box { background: #fafafa; padding: 8px; border-radius: 6px; text-align: center; }
+    .stat-num { font-size: 20px; font-weight: 700; color: #fb7299; }
+    .stat-label { font-size: 11px; color: #999; margin-top: 2px; }
+    .list-box { max-height: 120px; overflow-y: auto; border: 1px solid #eee; border-radius: 6px; padding: 6px; font-size: 11px; }
+    .list-item { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; border-bottom: 1px solid #f0f0f0; }
+    .list-item:last-child { border-bottom: none; }
+    .list-item .remove { color: #ff4d4f; cursor: pointer; font-size: 14px; }
+    .empty { color: #bbb; text-align: center; padding: 12px; font-size: 12px; }
+    .info { font-size: 11px; color: #999; line-height: 1.6; padding: 6px 0; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🛡️ B站矩阵账号屏蔽器</h1>
+    <div class="sub">自动识别并屏蔽首页推荐中的矩阵账号</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">总开关</div>
+    <div class="row">
+      <label for="enabled">启用插件</label>
+      <input type="checkbox" id="enabled">
+    </div>
+    <div class="row">
+      <div>
+        <label for="manualBlockMode">手动屏蔽模式</label>
+        <div class="desc">开启后首页每张卡片右上角显示"屏蔽"按钮，点一下立即屏蔽（检测漏网的用它）</div>
+      </div>
+      <input type="checkbox" id="manualBlockMode">
+    </div>
+    <div class="row">
+      <div>
+        <label for="biliDislikeOnBlock">屏蔽时同步"不想看此UP主"</label>
+        <div class="desc">点击屏蔽时模拟B站自带菜单，向账号提交不想看，跨设备长期有效</div>
+      </div>
+      <input type="checkbox" id="biliDislikeOnBlock">
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">检测方式</div>
+    <div class="row">
+      <div>
+        <label for="enableLayer3">UP主行为深度分析（核心）</label>
+        <div class="desc">分析投稿频率、跨领域程度、评论互动，粉丝&gt;10万自动保护</div>
+      </div>
+      <input type="checkbox" id="enableLayer3">
+    </div>
+    <div class="row">
+      <div>
+        <label for="enableLayer1">重复内容检测（辅助）</label>
+        <div class="desc">搜索相同标题多UP主，自动排除系列内容</div>
+      </div>
+      <input type="checkbox" id="enableLayer1">
+    </div>
+    <div class="info" style="margin-top:6px;">bili_数字用户名直接屏蔽，无需检测</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">参数设置</div>
+    <div class="row">
+      <div>
+        <label for="followerProtect">粉丝保护阈值</label>
+        <div class="desc">粉丝数超过此值的UP主不屏蔽（默认10万）</div>
+      </div>
+      <input type="number" id="followerProtect" min="1000" max="10000000" step="10000">
+    </div>
+    <div class="row">
+      <label for="maxAnalyzePerPage">每页最大分析数</label>
+      <input type="number" id="maxAnalyzePerPage" min="1" max="10" step="1">
+    </div>
+    <div class="row">
+      <div>
+        <label for="analyzeDelayMs">请求间隔(毫秒)</label>
+        <div class="desc">每个UP主分析间隔，越大越不易限流</div>
+      </div>
+      <input type="number" id="analyzeDelayMs" min="200" max="5000" step="100">
+    </div>
+    <div class="row">
+      <div>
+        <label for="rateLimitCooldownMs">限流冷却(毫秒)</label>
+        <div class="desc">触发限流后暂停API的时间（默认300000=5分钟）</div>
+      </div>
+      <input type="number" id="rateLimitCooldownMs" min="60000" max="1800000" step="60000">
+    </div>
+    <div class="row">
+      <label for="showStats">显示统计浮窗</label>
+      <input type="checkbox" id="showStats">
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">轻度评分阈值</div>
+    <div class="row">
+      <div>
+        <label for="lightMinScore">标记最低分</label>
+        <div class="desc">疑似分达到此值才显示黄框（默认2）</div>
+      </div>
+      <input type="number" id="lightMinScore" min="1" max="20" step="1">
+    </div>
+    <div class="row">
+      <label for="boomPlayThreshold">爆款播放门槛</label>
+      <input type="number" id="boomPlayThreshold" min="1000" max="1000000" step="1000">
+    </div>
+    <div class="row">
+      <label for="boomDanmakuMax">爆款弹幕上限</label>
+      <input type="number" id="boomDanmakuMax" min="0" max="1000" step="1">
+    </div>
+    <div class="row">
+      <div>
+        <label for="lowDanmakuRatio">弹幕率阈值</label>
+        <div class="desc">弹幕/播放低于此值算异常（默认0.0005）</div>
+      </div>
+      <input type="number" id="lowDanmakuRatio" min="0.0001" max="0.01" step="0.0001">
+    </div>
+    <div class="row">
+      <div>
+        <label for="lowDanmakuMinPlay">弹幕率生效播放</label>
+        <div class="desc">播放量达到此值才计算弹幕率（默认1000）</div>
+      </div>
+      <input type="number" id="lowDanmakuMinPlay" min="0" max="1000000" step="100">
+    </div>
+    <div class="row">
+      <label for="lowPlayMin">低播放下限</label>
+      <input type="number" id="lowPlayMin" min="0" max="100000" step="100">
+    </div>
+    <div class="row">
+      <label for="lowPlayMax">低播放上限</label>
+      <input type="number" id="lowPlayMax" min="100" max="1000000" step="100">
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">轻度评分权重</div>
+    <div class="row">
+      <label for="weightBoomZero">爆款零弹幕</label>
+      <input type="number" id="weightBoomZero" min="0" max="10" step="1">
+    </div>
+    <div class="row">
+      <label for="weightLowDanmaku">弹幕率过低</label>
+      <input type="number" id="weightLowDanmaku" min="0" max="10" step="1">
+    </div>
+    <div class="row">
+      <label for="weightLowPlay">低播放</label>
+      <input type="number" id="weightLowPlay" min="0" max="10" step="1">
+    </div>
+    <div class="row">
+      <label for="weightClickbait">标题党(≥2处)</label>
+      <input type="number" id="weightClickbait" min="0" max="10" step="1">
+    </div>
+    <div class="row">
+      <label for="weightClickbaitSingle">标题党(1处)</label>
+      <input type="number" id="weightClickbaitSingle" min="0" max="10" step="1">
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">黑名单管理</div>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="blacklistCount">0</div>
+        <div class="stat-label">黑名单</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="whitelistCount">0</div>
+        <div class="stat-label">白名单</div>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-default" id="exportBtn">导出黑名单</button>
+      <button class="btn btn-primary" id="importBtn">导入黑名单</button>
+      <button class="btn btn-danger" id="clearBtn">清空黑名单</button>
+    </div>
+    <div class="info" id="blacklistInfo">点击导出备份，导入支持JSON格式</div>
+    <input type="file" id="importFile" accept=".json" style="display:none">
+  </div>
+
+  <div class="section">
+    <div class="section-title">关于</div>
+    <div class="info">
+      三层检测：①首页卡片实时评分 ②UP主投稿行为分析 ③相同标题多UP主比对。<br>
+      用户名含 <b>bili_数字</b> 直接命中。矩阵账号最铁证据是多个UP主发布相同标题相同封面的视频。
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

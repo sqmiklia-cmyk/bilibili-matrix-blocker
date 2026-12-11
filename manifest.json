@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "B站矩阵账号屏蔽器",
+  "version": "1.1.0",
+  "description": "自动识别并屏蔽B站首页推荐中的矩阵账号与营销号，支持轻度特征标记、UP主行为分析与手动屏蔽",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://*.bilibili.com/*",
+    "https://api.bilibili.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.bilibili.com/*", "https://bilibili.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "B站矩阵账号屏蔽器"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
