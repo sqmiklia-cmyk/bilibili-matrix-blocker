@@ -75,7 +75,7 @@ B站首页推荐里存在大量矩阵账号，典型特征：
 
 适用于 Chrome、Edge 等 Chromium 内核浏览器。
 
-1. 下载本仓库（Code → Download ZIP，或 `git clone`）
+1. 前往 [Releases](../../releases) 下载最新 zip 并解压，或克隆本仓库
 2. 打开浏览器扩展管理页
    - Chrome：地址栏输入 `chrome://extensions`
    - Edge：地址栏输入 `edge://extensions`
